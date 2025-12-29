@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Navya & Swastik - Our Love Story</title>
+    <!-- Google Fonts for elegant styling -->
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        /* CSS Styles */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Playfair Display', serif; /* Clean serif for paragraphs */
+            background: linear-gradient(135deg, #f8e1f4, #e1f5fe, #fff8e1); /* Pastel gradient background */
+            color: #5d4e60; /* Soft text color */
+            overflow-x: hidden; /* Prevent horizontal scroll */
+            scroll-behavior: smooth; /* Smooth scrolling between sections */
+        }
+
+        /* Floating hearts and sparkles background */
+        .floating-hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 20px;
+            color: #ffb3ba; /* Soft pink */
+            animation: float 10s linear infinite;
+        }
+
+        .heart:nth-child(odd) {
+            animation-delay: -5s;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+        }
+
+        .sparkle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: #ffeaa7; /* Soft yellow */
+            border-radius: 50%;
+            animation: sparkle 3s ease-in-out infinite;
+        }
+
+        .sparkle:nth-child(even) {
+            animation-delay: -1.5s;
+        }
+
+        @keyframes sparkle {
+            0%, 100% { opacity: 0; transform: scale(0); }
+            50% { opacity: 1; transform: scale(1); }
+        }
+
+        /* Headings with handwritten font and fade-in animation */
+        h1, h2 {
+            font-family: 'Dancing Script', cursive; /* Handwritten-style */
+            color: #d4a574; /* Soft lavender */
+            text-align: center;
+            margin: 20px 0;
+            animation: fadeIn 2s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Paragraphs with fade-in */
+        p {
+            font-size: 18px;
+            line-height: 1.6;
+            text-align: center;
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 0 20px;
+            animation: fadeIn 2s ease-in-out 0.5s both; /* Delayed fade-in */
+        }
+
+        /* Sections */
+        section {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 50px 20px;
+        }
+
+        /* Bouncing cat */
+        .cat {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 80px;
+            height: 80px;
+            animation: bounce 2s ease-in-out infinite;
+            z-index: 10;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+
+        /* Animated couple illustration (SVG) */
+        .couple {
+            width: 200px;
+            height: 150px;
+            margin: 20px auto;
+            animation: sway 3s ease-in-out infinite;
+        }
+
+        @keyframes sway {
+            0%, 100% { transform: rotate(-2deg); }
+            50% { transform: rotate(2deg); }
+        }
+
+        /* Countdown styling */
+        #countdown {
+            font-size: 24px;
+            font-weight: bold;
+            color: #ffb3ba;
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        /* Responsive design */
+        @media (max-width: 768px) {
+            h1, h2 { font-size: 28px; }
+            p { font-size: 16px; }
+            .cat { width: 60px; height: 60px; }
+            .couple { width: 150px; height: 120px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Background Music: Snowman by Sia (Spotify Embed) -->
+    <!-- Hidden Spotify embed for background playback (may not autoplay in all browsers; test it) -->
+    <iframe id="background-music" src="https://open.spotify.com/embed/track/0CIPc3LfSvPFwyDNXXM8Q8" width="0" height="0" frameborder="0" allowtransparency="true" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" style="display: none;"></iframe>
+    <!-- Alternative: If you prefer YouTube embed, uncomment below and comment out the iframe above -->
+    <!-- <iframe width="0" height="0" src="https://www.youtube.com/embed/gset79KMmt0?autoplay=1&mute=1&loop=1&playlist=gset79KMmt0" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen style="display:none;"></iframe> -->
+    <!-- Alternative: For local MP3, use <audio> like before: <audio autoplay loop><source src="path/to/snowman.mp3" type="audio/mpeg"></audio> -->
+
+    <!-- Floating hearts and sparkles (generated by JS) -->
+    <div class="floating-hearts" id="floating-elements"></div>
+
+    <!-- Bouncing cat (SVG) -->
+    <svg class="cat" viewBox="0 0 100 100">
+        <circle cx="50" cy="50" r="40" fill="#ffb3ba" stroke="#d4a574" stroke-width="2"/>
+        <circle cx="35" cy="40" r="5" fill="#5d4e60"/> <!-- Left eye -->
+        <circle cx="65" cy="40" r="5" fill="#5d4e60"/> <!-- Right eye -->
+        <ellipse cx="50" cy="60" rx="10" ry="5" fill="#5d4e60"/> <!-- Mouth -->
+        <path d="M30 30 Q50 20 70 30" stroke="#d4a574" stroke-width="2" fill="none"/> <!-- Whiskers -->
+        <path d="M30 70 Q50 80 70 70" stroke="#d4a574" stroke-width="2" fill="none"/>
+    </svg>
+
+    <!-- New Introductory Section: Happy New Year -->
+    <section id="happy-new-year-intro">
+        <h1>Happy New Year, Swastik! 🎉</h1>
+        <p>As we step into this new year, I want to wish you the happiest New Year filled with love, joy, and endless adventures. Here's to us making more beautiful memories together!</p>
+    </section>
+
+    <!-- Sections -->
+    <section id="story">
+        <h1>Our Story</h1>
+        <div class="couple">
+            <!-- Animated couple SVG -->
+            <svg viewBox="0 0 200 150">
+                <circle cx="70" cy="70" r="30" fill="#ffb3ba" stroke="#d4a574" stroke-width="2"/> <!-- Person 1 -->
+                <circle cx="130" cy="70" r="30" fill="#ffb3ba" stroke="#d4a574" stroke-width="2"/> <!-- Person 2 -->
+                <circle cx="65" cy="65" r="4" fill="#5d4e60"/> <!-- Eyes -->
+                <circle cx="75" cy="65" r="4" fill="#5d4e60"/>
+                <circle cx="125" cy="65" r="4" fill="#5d4e60"/>
+                <circle cx="135" cy="65" r="4" fill="#5d4e60"/>
+                <ellipse cx="70" cy="80" rx="8" ry="4" fill="#5d4e60"/> <!-- Mouths -->
+                <ellipse cx="130" cy="80" rx="8" ry="4" fill="#5d4e60"/>
+                <path d="M70 100 L70 120 L60 130 L80 130 Z" fill="#d4a574"/> <!-- Body 1 -->
+                <path d="M130 100 L130 120 L120 130 L140 130 Z" fill="#d4a574"/> <!-- Body 2 -->
+                <circle cx="100" cy="50" r="10" fill="#ffeaa7" opacity="0.7" animation="pulse 2s infinite"/> <!-- Heart between -->
+                <text x="100" y="55" text-anchor="middle" font-size="12" fill="#ffb3ba">💕</text>
+            </svg>
+        </div>
+        <p>From the moment we met, Swastik, my life changed forever. October 16, 2024, the day you proposed, is the most magical day of my life. Every day with you feels like a beautiful dream I never want to wake from.</p>
+    </section>
+
+    <section id="past">
+        <h2>Our Past</h2>
+        <p>I still remember 7th grade when I made you feel awkward—I was shy and clumsy, but you handled it with so much patience. By 8th grade, when we first really spoke, I realized how special you were. The memories from our Annual Day, sneaking glances and sharing small hugs, and the kisses are treasures I keep in my heart. I mean I know I made you feel awkward that day while you were eating Gola 🙈😳😳</p>
+    </section>
+
+    <section id="little-things">
+        <h2>Little Things That Matter</h2>
+        <p>Swastik, you always listen to me, comfort me when I’m sad, and randomly show up just to make my day brighter. Your prayers, love, and care make me feel cherished every single moment. Walking hand-in-hand or sitting together, every small moment is unforgettable. was a less to tell how much I love you and how much you make me feel special I mean a paragraph one way enough to tell you why I love you aur how much I love you but the way you always care about me the way you drop me home even though you live on the opposite side even when you cannot work beside me you work behind me taking care of me you share almost all of your share that you have you never say no and that's what I love about you </p>
+    </section>
+
+    <section id="precious-moments">
+        <h2>Our Precious Moments</h2>
+        <p>Our first kiss near the bus stop, our first hug in my society, and the times I sat on your lap—these moments are etched in my heart forever. Each memory makes me smile and reminds me how lucky I am to have you.</p>
+    </section>
+
+    <section id="why-love">
+        <h2>Why I Love You</h2>
+        <p>I love you for your kindness, your patience, your laughter, and the way you always make me feel special. You’re my safe place, my comfort, and the most important person in my life. I don't think I should be adding this part but I need you to know that I love you you love me for who I am and I love you for you are I want to live forever and ever with you and never go away I want us to see all phases of life made be adulthood , old age, teenage everything </p>
+    </section>
+
+    <section id="countdown-section">
+        <h2>Countdown to Forever</h2>
+        <div id="countdown">Calculating...</div>
+        <p>We have been together for ___ days, ___ hours, ___ minutes</p>
+    </section>
+
+    <section id="forever">
+        <h2>Forever & Always</h2>
+        <p>No matter where life takes us, I’ll always cherish our love, our memories, and every little thing we share. You are my heart, my joy, and my forever, Swastik. I promise you, we will be together forever, through every season, every challenge, and every dream we chase.</p>
+    </section>
+
+    <section id="ending">
+        <h2>Ending</h2>
+        <p>I love you so much and I love being your Kitty 💖 Happy New Year again, my love—let's make this year even more magical together! I hope you stay happy forever and ever and I hope I always stay with you I love you so much </p>
+    </section>
+
+    <script>
+        // JavaScript for countdown and floating elements
+
+        // Function to generate floating hearts and sparkles
+        function generateFloatingElements() {
+            const container = document.getElementById('floating-elements');
+            for (let i = 0; i < 20; i++) { // 20 hearts
+                const heart = document.createElement('div');
+                heart.className = 'heart';
+                heart.innerHTML = '❤️';
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.animationDuration = (Math.random() * 5 + 5) + 's';
+                container.appendChild(heart);
+            }
+            for (let i = 0; i < 30; i++) { // 30 sparkles
+                const sparkle = document.createElement('div');
+                sparkle.className = 'sparkle';
+                sparkle.style.left = Math.random() * 100 + '%';
+                sparkle.style.top = Math.random() * 100 + '%';
+                sparkle.style.animationDelay = Math.random() * 3 + 's';
+                container.appendChild(sparkle);
+            }
+        }
+
+        // Countdown function
+        function updateCountdown() {
+            const startDate = new Date('October 16, 2024 00:00:00'); // EDIT THIS DATE: Change to your desired start date in 'Month DD, YYYY HH:MM:SS' format
+            const now = new Date();
+            const diff = now - startDate;
+
+            if (diff > 0) {
+                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+
+                document.getElementById('countdown').innerText = `We have been together for ${days} days, ${hours} hours, ${minutes} minutes`;
+            } else {
+                document.getElementById('countdown').innerText = 'The future starts now!';
+            }
+        }
+
+        // Initialize
+        generateFloatingElements();
+        updateCountdown();
+        setInterval(updateCountdown, 60000); // Update every minute
+
+        // EDITING NOTES:
+        // - To change text: Edit the <p> tags inside each <section>.
+        // - To change the start date for countdown: Modify the 'startDate' in the updateCountdown function (e.g., 'January 1, 2023 00:00:00').
+        // - To adjust animations: Edit the @keyframes in CSS (e.g., change bounce duration in .cat animation).
+        // - Colors: Change hex values in CSS (e.g., #ffb3ba for pink).
+        // - Fonts: Update the Google Fonts link and font-family in CSS.
+        // - Add more sections: Copy a <section> block and modify id and content.
+        // - Happy New Year additions: The intro and ending sections now include the wishes. The "Forever & Always" section has the promise reinforced.
+        // - Song: Now using Spotify embed for "Snowman" by Sia. If it doesn't autoplay, switch to YouTube embed (uncomment the alternative iframe). For local MP3, use the <audio> alternative.
+    </script>
+</body>
+      </html>
